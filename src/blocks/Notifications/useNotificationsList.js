@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation, Trans } from "react-i18next";
 import { StyleSheet, View } from "react-native";
 import { useInfiniteQuery, useQueryClient } from "@tanstack/react-query";
@@ -15,7 +15,7 @@ import {
   checkIsFiveMinutesBefore,
 } from "#utils";
 
-import { notificationsSvc, providerSvc } from "#services";
+import { localStorage, notificationsSvc, providerSvc } from "#services";
 
 import {
   useMarkNotificationsAsRead,
@@ -81,6 +81,13 @@ export function useNotificationsList({
   const styles = notificationListStyles;
   const { t } = useTranslation("blocks", { keyPrefix: "notifications" });
   const { isHighContrast } = useGetTheme();
+  const [isArmenia, setIsArmenia] = useState(false);
+
+  useEffect(() => {
+    localStorage.getItem("country").then((country) => {
+      setIsArmenia(country?.toUpperCase() === "AM");
+    });
+  }, []);
 
   const queryClient = useQueryClient();
 
@@ -300,21 +307,26 @@ export function useNotificationsList({
             isRead={notification.isRead}
             title="uSupport"
             text={
-              <Trans
-                components={[
-                  <AppText namedStyle="smallText" style={styles.fontBold} />,
-                ]}
-              >
-                {t(notification.type, {
-                  providerName:
-                    notificationProviders[
-                      notification.content.providerDetailId
-                    ],
-                  date,
-                  startHour,
-                  endHour,
-                })}
-              </Trans>
+              <>
+                <Trans
+                  components={[
+                    <AppText namedStyle="smallText" style={styles.fontBold} />,
+                  ]}
+                >
+                  {t(notification.type, {
+                    providerName:
+                      notificationProviders[
+                        notification.content.providerDetailId
+                      ],
+                    date,
+                    startHour,
+                    endHour,
+                  })}
+                </Trans>
+                {isArmenia
+                  ? ` ${t("consultation_booking_wait_policy")}`
+                  : null}
+              </>
             }
             icon="calendar"
             handleClick={() =>

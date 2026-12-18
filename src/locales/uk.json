@@ -74,6 +74,7 @@
     },
     "consultations-dashboard": {
       "heading": "Мої консультації",
+      "wait_policy": "Спеціаліст чекатиме на вас 15 хвилин. Якщо ви не зможете приєднатися, будь ласка, скасуйте запис заздалегідь.",
       "view_all": "Переглянути усі",
       "schedule_consultation_label": "Запланувати консультацію",
       "heading_need_support": "Потрібна підтримка?",
@@ -322,6 +323,7 @@
       "mark_read": "Познач все як прочитане",
       "subheading": "Тут ти знайдеш всі повідомлення, які надійшли на твій акаунт.",
       "consultation_booking": "Консультацію з {{providerName}} заплановано на {{date}} з {{startHour}} до {{endHour}}",
+      "consultation_booking_wait_policy": "Спеціаліст чекатиме на вас 15 хвилин. Якщо ви не зможете приєднатися, будь ласка, скасуйте запис заздалегідь.",
       "consultation_reschedule": "Консультацію на {{date}} з {{startHour}} до {{endHour}} перенесено на {{newDate}} з {{newStartHour}} до {{newEndHour}}",
       "consultation_cancellation": "Консультацію з {{providerName}}, заплановану на {{date}} з {{startHour}} до {{endHour}}, скасувано",
       "consultation_cancellation_provider": "Консультант/ка {{providerName}} скасував/ла консультацію, заплановану на {{date}} з {{startHour}} на {{endHour}}",
@@ -1201,6 +1203,7 @@
       "message_sending": "Надсилання…",
       "message_not_sent": "Не надіслано.",
       "message_retry": "Повторити",
+      "message_seen": "Переглянуто",
       "minutes_left": "залишилось {{minutes}} хв",
       "call_status_waiting": "Очікування",
       "call_status_disconnected": "Немає зв’язку",
@@ -1504,6 +1507,7 @@
     "confirm-consultation": {
       "heading": "Твою зустріч зарезервовано",
       "ctaLabel": "Продовжити",
+      "waitPolicyText": "Спеціаліст чекатиме на вас 15 хвилин. Якщо ви не зможете приєднатися, будь ласка, скасуйте запис заздалегідь.",
       "text": "на {{startDate}} {{month}} {{year}} для слоту з {{startTime}} до {{endTime}}. Можеш змінити часовий слот в будь-який момент часу у додатку.",
       "january": "Січень",
       "february": "Лютий",

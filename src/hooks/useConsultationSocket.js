@@ -65,8 +65,11 @@ export const useConsultationSocket = ({
   chatId,
   receiveMessage,
   setIsProviderTyping,
+  onMessagesRead,
 }) => {
   const queryClient = useQueryClient();
+  const onMessagesReadRef = useRef(onMessagesRead);
+  onMessagesReadRef.current = onMessagesRead;
 
   // "online" | "reconnecting" | "restored"
   const [ownStatus, setOwnStatus] = useState("online");
@@ -229,6 +232,10 @@ export const useConsultationSocket = ({
       });
 
       socket.on("receive message", receiveMessage);
+
+      socket.on("messages read", (payload) => {
+        onMessagesReadRef.current?.(payload);
+      });
 
       socket.on("typing", (type) => {
         setIsProviderTyping(type === "typing");

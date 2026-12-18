@@ -40,6 +40,8 @@ import {
   useGetAllChatHistoryData,
   useGetClientData,
   useConsultationSocket,
+  usePeerJoinSound,
+  useMarkChatRead,
 } from "#hooks";
 
 import { localStorage, Context, messageSvc } from "#services";
@@ -143,6 +145,7 @@ export const Consultation = ({ navigation, route }) => {
     previousSessions: [],
   });
   const [displayedMessages, setDisplayedMessages] = useState([]);
+  const [peerHasRead, setPeerHasRead] = useState(false);
 
   const [areSystemMessagesShown, setAreSystemMessagesShown] = useState(true);
   const [isSafetyFeedbackShown, setIsSafetyFeedbackShown] = useState(false);
@@ -154,6 +157,7 @@ export const Consultation = ({ navigation, route }) => {
   const [isProviderInSession, setIsProviderInSession] = useState(false);
 
   const [keyboardHeight, setKeyboardHeight] = useState(200);
+  const markChatReadMutation = useMarkChatRead();
 
   const debouncedSearch = useDebounce(search, 500);
 
@@ -173,6 +177,7 @@ export const Consultation = ({ navigation, route }) => {
 
   const onGetChatDataSuccess = (data) => {
     setIsProviderInSession(checkHasProviderJoined(data.messages));
+    setPeerHasRead(!!data.providerHasRead);
     setMessages((prev) => {
       // Keep messages sent from this device that are not saved yet (still sending or failed)
       const savedTimes = new Set(data.messages.map((message) => message.time));
@@ -337,12 +342,51 @@ export const Consultation = ({ navigation, route }) => {
     });
   };
 
+  const handleMessagesRead = useCallback((payload) => {
+    if (payload?.hasRead) {
+      setPeerHasRead(true);
+    }
+  }, []);
+
   const { socketRef, leaveChat, isPeerPresent, connectionStatus, callQuality } =
     useConsultationSocket({
       chatId: consultation.chatId,
       receiveMessage,
       setIsProviderTyping,
+      onMessagesRead: handleMessagesRead,
     });
+
+  usePeerJoinSound(isPeerPresent);
+
+  const latestIncomingTime = getLatestIncomingMessageTime(
+    messages.currentSession,
+    clientId
+  );
+
+  useEffect(() => {
+    if (!isChatShown || !latestIncomingTime) return;
+
+    const timeout = setTimeout(async () => {
+      const language = await localStorage.getItem("language");
+      const country = await localStorage.getItem("country");
+      markChatReadMutation.mutate(
+        { chatId: consultation.chatId },
+        {
+          onSuccess: () => {
+            socketRef.current?.emit("messages read", {
+              language,
+              country,
+              chatId: consultation.chatId,
+              to: "provider",
+              readerType: "client",
+            });
+          },
+        }
+      );
+    }, 400);
+
+    return () => clearTimeout(timeout);
+  }, [isChatShown, latestIncomingTime, consultation.chatId]);
 
   const updateMessageStatus = (time, status) => {
     setMessages((prev) => ({
@@ -398,6 +442,9 @@ export const Consultation = ({ navigation, route }) => {
   const handleSendMessage = (content, type = "text") => {
     if (hasUnreadMessages) {
       setHasUnreadMessages(false);
+    }
+    if (type === "text") {
+      setPeerHasRead(false);
     }
 
     const message = {
@@ -467,6 +514,11 @@ export const Consultation = ({ navigation, route }) => {
     leaveChat();
   };
 
+  const lastOutgoingTime = getLastOutgoingMessageTime(
+    messages.currentSession,
+    clientId
+  );
+
   const renderMessage = useCallback(
     (message) => {
       if (message.type === "typing") {
@@ -495,15 +547,30 @@ export const Consultation = ({ navigation, route }) => {
                 sent
                 date={new Date(Number(message.time))}
                 showDate={message.showDate}
-                style={message.status ? styles.unsentMessage : null}
+                style={
+                  message.status
+                    ? styles.unsentMessage
+                    : peerHasRead && lastOutgoingTime === message.time
+                      ? styles.seenMessage
+                      : null
+                }
               />
-              {message.status && (
+              {message.status ? (
                 <MessageStatus
                   status={message.status}
                   onRetry={() => sendMessage(message)}
                   t={t}
                 />
-              )}
+              ) : peerHasRead && lastOutgoingTime === message.time ? (
+                <View style={styles.messageStatus}>
+                  <AppText
+                    namedStyle="smallText"
+                    style={styles.messageStatusSending}
+                  >
+                    {t("message_seen")}
+                  </AppText>
+                </View>
+              ) : null}
             </React.Fragment>
           );
         } else {
@@ -519,7 +586,7 @@ export const Consultation = ({ navigation, route }) => {
         }
       }
     },
-    [messages, areSystemMessagesShown]
+    [areSystemMessagesShown, clientId, peerHasRead, lastOutgoingTime, t]
   );
 
   const sendJoinConsultationMessage = async () => {
@@ -742,6 +809,30 @@ export const Consultation = ({ navigation, route }) => {
   );
 };
 
+const getLatestIncomingMessageTime = (sessionMessages, localSenderId) => {
+  let latest = null;
+  for (const message of sessionMessages || []) {
+    if (!message || message.type === "system" || message.status) continue;
+    if (message.senderId === localSenderId) continue;
+    if (latest == null || Number(message.time) > Number(latest)) {
+      latest = message.time;
+    }
+  }
+  return latest;
+};
+
+const getLastOutgoingMessageTime = (sessionMessages, localSenderId) => {
+  let last = null;
+  for (const message of sessionMessages || []) {
+    if (!message || message.type === "system" || message.status) continue;
+    if (message.senderId !== localSenderId) continue;
+    if (last == null || Number(message.time) > Number(last)) {
+      last = message.time;
+    }
+  }
+  return last;
+};
+
 const MessageStatus = ({ status, onRetry, t }) =>
   status === "failed" ? (
     <View style={styles.messageStatus} accessibilityRole="alert">
@@ -808,6 +899,9 @@ const styles = StyleSheet.create({
   unsentMessage: {
     marginBottom: 4,
     opacity: 0.6,
+  },
+  seenMessage: {
+    marginBottom: 4,
   },
   messageStatus: {
     alignSelf: "flex-end",

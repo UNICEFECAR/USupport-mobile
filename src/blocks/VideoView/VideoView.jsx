@@ -1,4 +1,10 @@
-import React, { useState, useCallback, useRef, useMemo } from "react";
+import React, {
+  useState,
+  useCallback,
+  useRef,
+  useMemo,
+  useEffect,
+} from "react";
 import {
   StyleSheet,
   View,
@@ -9,7 +15,7 @@ import {
 import YoutubePlayer from "react-native-youtube-iframe";
 import { WebView } from "react-native-webview";
 import Share from "react-native-share";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { AppText, Icon, Label, Like } from "#components";
 import LinearGradient from "../../components/LinearGradient";
@@ -21,7 +27,7 @@ import {
   useAddContentEngagement,
   useRemoveContentEngagement,
 } from "#hooks";
-import { constructShareUrl, showToast } from "#utils";
+import { constructShareUrl, showToast, shouldTrackContentView } from "#utils";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 const CONTENT_WIDTH = SCREEN_WIDTH - 32;
@@ -134,22 +140,17 @@ export const VideoView = ({ videoData, t, isTmpUser }) => {
   const addContentEngagementMutation = useAddContentEngagement();
   const removeContentEngagementMutation = useRemoveContentEngagement();
 
-  useQuery(
-    ["video-view-tracking", videoData.id],
-    async () => {
-      addContentEngagementMutation({
-        contentId: videoData.id,
-        contentType: "video",
-        action: "view",
-      });
-      return true;
-    },
-    {
-      enabled: !!videoData?.id && !isTmpUser,
-      staleTime: Infinity,
-      cacheTime: Infinity,
-    }
-  );
+  // Send one view per item per CONTENT_VIEW_DEDUPE_MS. Not a useQuery: query
+  // refetches (remounts, refetchInterval) would re-send the view each time.
+  useEffect(() => {
+    if (!videoData?.id || isTmpUser) return;
+    if (!shouldTrackContentView("video", videoData.id)) return;
+    addContentEngagementMutation({
+      contentId: videoData.id,
+      contentType: "video",
+      action: "view",
+    });
+  }, [videoData?.id, isTmpUser]);
 
   const onMutate = (data) => {
     const prevData = JSON.parse(JSON.stringify(contentRating));

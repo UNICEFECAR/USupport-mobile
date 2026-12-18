@@ -74,6 +74,7 @@
     },
     "consultations-dashboard": {
       "heading": "Consultațiile mele",
+      "wait_policy": "Specialistul vă va aștepta 15 minute. Dacă nu vă puteți alătura, vă rugăm să anulați programarea din timp.",
       "view_all": "Vedeți toate",
       "schedule_consultation_label": "Programați o consultație",
       "heading_need_support": "Ai nevoie de sprijin?",
@@ -322,6 +323,7 @@
       "mark_read": "Marcați toate ca citite",
       "subheading": "Aici găsiți toate notificările pe care le-ați primit vreodată",
       "consultation_booking": "Consultația dvs. cu <0>{{providerName}}</0> a fost <0>programată</0> pentru <0>{{{date}}</0> de la <0>{{{startHour}}</0> la <0>{{{endHour}}</0>",
+      "consultation_booking_wait_policy": "Specialistul vă va aștepta 15 minute. Dacă nu vă puteți alătura, vă rugăm să anulați programarea din timp.",
       "consultation_reschedule": "Ați <0>reprogramat</0> consultația dvs. din <0>{{date}}</0> de la <0>{{startHour}}</0> la <0>{{endHour}}</0> pentru <0>{{newDate}}</0> de la <0>{{newStartHour}}</0> la <0>{{newEndHour}}</0>",
       "consultation_cancellation": "Ați <0>anulat</0> consultația cu <0>{{providerName}} programată</0> pe <0>{{{date}}</0> de la <0>{{{startHour}}</0> la <0>{{{endHour}}</0>",
       "consultation_cancellation_provider": "Furnizorul <0>{{providerName}} a anulat</0> consultația <0>programată</0> pe <0>{{{date}}</0> de la <0>{{{startHour}}</0> la <0>{{{endHour}}</0>",
@@ -1181,6 +1183,7 @@
       "message_sending": "Se trimite…",
       "message_not_sent": "Nu a fost trimis.",
       "message_retry": "Reîncearcă",
+      "message_seen": "Văzut",
       "minutes_left": "au mai rămas {{minutes}} min",
       "call_status_waiting": "În așteptare",
       "call_status_disconnected": "Deconectat",
@@ -1484,6 +1487,7 @@
     "confirm-consultation": {
       "heading": "Programarea dvs. a fost realizată",
       "ctaLabel": "Continuați",
+      "waitPolicyText": "Specialistul vă va aștepta 15 minute. Dacă nu vă puteți alătura, vă rugăm să anulați programarea din timp.",
       "text": "pe {{startDate}} {{month}} {{year}} pentru intervalul de la {{startTime}} la {{endTime}}. Puteți să modificați oricând prin intermediul aplicației.",
       "january": "ianuarie",
       "february": "februarie",

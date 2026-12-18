@@ -74,6 +74,7 @@
     },
     "consultations-dashboard": {
       "heading": "Moje konsultacje",
+      "wait_policy": "Specjalista będzie czekać na Ciebie 15 minut. Jeśli nie możesz dołączyć, anuluj wizytę z wyprzedzeniem.",
       "view_all": "Wyświetl wszystkie",
       "schedule_consultation_label": "Zaplanuj konsultację",
       "heading_need_support": "Potrzebujesz wsparcia?",
@@ -322,6 +323,7 @@
       "mark_read": "Oznacz wszystkie jako przeczytane",
       "subheading": "Tutaj znajdziesz wszystkie powiadomienia otrzymane na swoim koncie.",
       "consultation_booking": "Twoja konsultacja z <0>{{providerName}}</0> została <0>umówiona</0> pomyślnie na <0>{{date}}</0> od <0>{{startHour}}</0> do <0>{{endHour}}</0>",
+      "consultation_booking_wait_policy": "Specjalista będzie czekać na Ciebie 15 minut. Jeśli nie możesz dołączyć, anuluj wizytę z wyprzedzeniem.",
       "consultation_reschedule": "Udało Ci się <0>przełożyć</0> konsultację z <0>{{date}}</0> od <0>{{startHour}}</0> do <0>{{endHour}}</0> na <0>{{newDate}}</0> od <0>{{newStartHour}}</0> do <0>{{newEndHour}}</0>",
       "consultation_cancellation": "Udało Ci się <0>odwołać</0> Twoją konsultację z <0>{{providerName}} zaplanowaną </0> na <0>{{date}}</0> od <0>{{startHour}}</0> do <0>{{endHour}}</0>",
       "consultation_cancellation_provider": "Konsultant/ka <0>{{providerName}} odwołał</0> konsultację <0>zaplanowaną </0> na <0>{{date}}</0> od <0>{{startHour}}</0> do <0>{{endHour}}</0>",
@@ -1201,6 +1203,7 @@
       "message_sending": "Wysyłanie…",
       "message_not_sent": "Nie wysłano.",
       "message_retry": "Ponów",
+      "message_seen": "Wyświetlono",
       "minutes_left": "zostało {{minutes}} min",
       "call_status_waiting": "Oczekiwanie",
       "call_status_disconnected": "Brak połączenia",
@@ -1504,6 +1507,7 @@
     "confirm-consultation": {
       "heading": "Twoje spotkanie zostało zarezerwowane",
       "ctaLabel": "Kontynuuj",
+      "waitPolicyText": "Specjalista będzie czekać na Ciebie 15 minut. Jeśli nie możesz dołączyć, anuluj wizytę z wyprzedzeniem.",
       "text": "na {{startDate}} {{month}} {{year}} termin od {{startTime}} do {{endTime}}. Można go zmienić w dowolnym momencie za pośrednictwem aplikacji.",
       "january": "Styczeń",
       "february": "Luty",

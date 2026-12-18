@@ -79,6 +79,8 @@ export * from "./useCheckActiveCampaign.js";
 export * from "./useMediaPreview.js";
 export * from "./useAuthSessionOptions.js";
 export * from "./useConsultationSocket.js";
+export * from "./usePeerJoinSound.js";
+export * from "./useMarkChatRead.js";
 export * from "./useCheckAppVersion.js";
 
 export * from "./useReportConsultationProblem.js";

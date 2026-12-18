@@ -73,6 +73,7 @@
     },
     "consultations-dashboard": {
       "heading": "My Consultations",
+      "wait_policy": "The specialist will wait for you for 15 minutes. If you are unable to join, please cancel your appointment in advance.",
       "view_all": "View all",
       "schedule_consultation_label": "Schedule a consultation",
       "heading_need_support": "Need support?",
@@ -320,6 +321,7 @@
       "mark_read": "Mark all as read",
       "subheading": "Here you can find all the notifications you ever received in your account.",
       "consultation_booking": "Your consultation with <0>{{providerName}}</0> was <0>scheduled</0> successfully for <0>{{date}}</0> from <0>{{startHour}}</0> to <0>{{endHour}}</0>",
+      "consultation_booking_wait_policy": "The specialist will wait for you for 15 minutes. If you are unable to join, please cancel your appointment in advance.",
       "consultation_reschedule": "You successfully <0>rescheduled</0> your consultation on <0>{{date}}</0> from <0>{{startHour}}</0> to <0>{{endHour}}</0> to <0>{{newDate}}</0> from <0>{{newStartHour}}</0> to <0>{{newEndHour}}</0>",
       "consultation_cancellation": "You successfully <0>cancelled</0> your consultation with <0>{{providerName}} scheduled</0> on <0>{{date}}</0> from <0>{{startHour}}</0> to <0>{{endHour}}</0>",
       "consultation_cancellation_provider": "The provider <0>{{providerName}} cancelled</0> the consultation <0>scheduled</0> on <0>{{date}}</0> from <0>{{startHour}}</0> to <0>{{endHour}}</0>",
@@ -1186,6 +1188,7 @@
       "message_sending": "Sending…",
       "message_not_sent": "Not sent.",
       "message_retry": "Retry",
+      "message_seen": "Seen",
       "minutes_left": "{{minutes}} min left",
       "call_status_waiting": "Waiting",
       "call_status_disconnected": "Disconnected",
@@ -1488,6 +1491,7 @@
     "confirm-consultation": {
       "heading": "Your appointment was booked",
       "ctaLabel": "Continue",
+      "waitPolicyText": "The specialist will wait for you for 15 minutes. If you are unable to join, please cancel your appointment in advance.",
       "text": "for {{startDate}}th of {{month}} {{year}} for the slot from {{startTime}} to {{endTime}}. You can change it at any time through the app.",
       "january": "January",
       "february": "February",

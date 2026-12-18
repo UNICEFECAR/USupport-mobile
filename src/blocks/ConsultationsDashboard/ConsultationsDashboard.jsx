@@ -1,10 +1,11 @@
-import React, { useMemo } from "react";
+import React, { useContext, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Platform, View, StyleSheet } from "react-native";
 
 import { AppText, NewButton, Loading, Consultation } from "#components";
 import LinearGradient from "../../components/LinearGradient";
 import { appStyles } from "#styles";
+import { Context } from "#services";
 
 import { useGetTheme, useRejectConsultation } from "#hooks";
 import { showToast } from "#utils";
@@ -162,6 +163,11 @@ export const ConsultationsDashboard = ({
         <LinearGradient
           gradient={glassGradient}
           style={[
+        {showWaitPolicy && (
+          <AppText namedStyle="smallText" style={styles.waitPolicy}>
+            {t("wait_policy")}
+          </AppText>
+        )}
             styles.glassOuter,
             isLightTheme && !isHighContrast
               ? styles.consultationsDashboardShadowLight
@@ -273,6 +279,10 @@ const styles = StyleSheet.create({
   needSupportInner: {
     borderRadius: 12,
     borderWidth: 1,
+  waitPolicy: {
+    marginTop: 12,
+    textAlign: "left",
+  },
     flexDirection: "column",
     gap: 12,
     marginTop: 12,

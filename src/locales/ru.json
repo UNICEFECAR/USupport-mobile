@@ -74,6 +74,7 @@
     },
     "consultations-dashboard": {
       "heading": "Мои консультации",
+      "wait_policy": "Специалист будет ждать вас 15 минут. Если вы не сможете присоединиться, пожалуйста, заранее отмените запись.",
       "view_all": "Посмотреть все",
       "schedule_consultation_label": "Запланировать консультацию",
       "heading_need_support": "Нужна поддержка?",
@@ -322,6 +323,7 @@
       "mark_read": "Отметить все как прочитанное",
       "subheading": "Здесь Вы можете найти все уведомления, которые когда-либо получали в своем аккаунте.",
       "consultation_booking": "Ваша консультация с <0>{{providerName}}</0> была успешно <0>запланирована</0> на <0>{{date}}</0> с <0>{{startHour}}</0> до <0>{{endHour}}</0>",
+      "consultation_booking_wait_policy": "Специалист будет ждать вас 15 минут. Если вы не сможете присоединиться, пожалуйста, заранее отмените запись.",
       "consultation_reschedule": "Вы успешно <0>перенесли</0> консультацию с <0>{{date}}</0> с <0>{{startHour}}</0> до <0>{{endHour}}</0> на {{newDate}} с <0>{{newStartHour}}</0> до <0>{{newEndHour}}</0>",
       "consultation_cancellation": "Вы успешно <0>отменили</0> консультацию с <0>{{providerName}}</0>, <0>запланированную</0> на <0>{{date}}</0> с <0>{{startHour}}</0> до <0>{{endHour}}</0>",
       "consultation_cancellation_provider": "Консультант <0>{{providerName}} отменил</0> консультацию, <0>запланированную</0> на <0>{{date}}</0> с <0>{{startHour}}</0> до <0>{{endHour}}</0>",
@@ -1194,6 +1196,7 @@
       "message_sending": "Отправка…",
       "message_not_sent": "Не отправлено.",
       "message_retry": "Повторить",
+      "message_seen": "Просмотрено",
       "minutes_left": "осталось {{minutes}} мин",
       "call_status_waiting": "Ожидание",
       "call_status_disconnected": "Нет связи",
@@ -1497,6 +1500,7 @@
     "confirm-consultation": {
       "heading": "Ваша встреча была забронирована",
       "ctaLabel": "Продолжить",
+      "waitPolicyText": "Специалист будет ждать вас 15 минут. Если вы не сможете присоединиться, пожалуйста, заранее отмените запись.",
       "text": "на {{startDate}} {{month}} {{year}} для слота с {{startTime}} до {{endTime}}. Вы можете изменить его в любое время через приложение.",
       "january": "январь",
       "february": "февраль",

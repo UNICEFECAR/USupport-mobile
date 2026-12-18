@@ -6,7 +6,7 @@ import {
   Platform,
 } from "react-native";
 import Markdown from "react-native-markdown-display";
-import { useQueryClient, useQuery } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import Share from "react-native-share";
 import { useTranslation } from "react-i18next";
 
@@ -31,7 +31,13 @@ import {
   useEventListener,
 } from "#hooks";
 import { cmsSvc, localStorage } from "#services";
-import { constructShareUrl, generatePDF, showToast, getBrandingLogoUrl } from "#utils";
+import {
+  constructShareUrl,
+  generatePDF,
+  showToast,
+  getBrandingLogoUrl,
+  shouldTrackContentView,
+} from "#utils";
 
 /**
  * ArticleView
@@ -225,20 +231,17 @@ export const ArticleView = ({ articleData, isTmpUser }) => {
   const addContentEngagementMutation = useAddContentEngagement();
   const removeContentEngagementMutation = useRemoveContentEngagement();
 
-  useQuery(
-    ["article-view-tracking", articleData.id],
-    async () => {
-      addContentEngagementMutation({
-        contentId: articleData.id,
-        contentType: "article",
-        action: "view",
-      });
-      return true;
-    },
-    {
-      enabled: !!articleData?.id && !isTmpUser,
-    }
-  );
+  // Send one view per item per CONTENT_VIEW_DEDUPE_MS. Not a useQuery: query
+  // refetches (remounts, refetchInterval) would re-send the view each time.
+  useEffect(() => {
+    if (!articleData?.id || isTmpUser) return;
+    if (!shouldTrackContentView("article", articleData.id)) return;
+    addContentEngagementMutation({
+      contentId: articleData.id,
+      contentType: "article",
+      action: "view",
+    });
+  }, [articleData?.id, isTmpUser]);
 
   const handleAddRating = (action) => {
     if (isTmpUser) return;

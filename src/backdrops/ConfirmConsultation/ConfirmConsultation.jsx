@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigation } from "@react-navigation/native";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, View } from "react-native";
@@ -7,6 +7,7 @@ import Config from "react-native-config";
 import { Backdrop, AppText, CachedImage } from "#components";
 
 import { getMonthName, getTimeAsString } from "#utils";
+import { localStorage } from "#services";
 
 const { AMAZON_S3_BUCKET } = Config;
 
@@ -31,6 +32,13 @@ export const ConfirmConsultation = ({
     keyPrefix: "confirm-consultation",
   });
   const navigation = useNavigation();
+  const [isArmenia, setIsArmenia] = useState(false);
+
+  useEffect(() => {
+    localStorage.getItem("country").then((country) => {
+      setIsArmenia(country?.toUpperCase() === "AM");
+    });
+  }, []);
 
   const handleContinue = () => {
     onClose();
@@ -74,6 +82,11 @@ export const ConfirmConsultation = ({
                 endTime: getTimeAsString(endDate),
               })}
           </AppText>
+          {isArmenia && !customDescription && (
+            <AppText style={styles.waitPolicyText}>
+              {t("waitPolicyText")}
+            </AppText>
+          )}
         </View>
       </View>
     </Backdrop>
@@ -88,4 +101,5 @@ const styles = StyleSheet.create({
   textContainer: { width: "80%" },
   image: { width: 200, height: 159, marginBottom: 40 },
   text: { marginTop: 40 },
+  waitPolicyText: { marginTop: 16 },
 });

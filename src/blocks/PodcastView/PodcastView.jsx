@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
   StyleSheet,
   View,
@@ -8,7 +8,7 @@ import {
 } from "react-native";
 import { WebView } from "react-native-webview";
 import Share from "react-native-share";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 
 import { AppText, Icon, Label, Like } from "#components";
 import LinearGradient from "../../components/LinearGradient";
@@ -20,7 +20,7 @@ import {
   useRemoveContentEngagement,
 } from "#hooks";
 import { appStyles } from "#styles";
-import { constructShareUrl, showToast } from "#utils";
+import { constructShareUrl, showToast, shouldTrackContentView } from "#utils";
 
 const SCREEN_WIDTH = Dimensions.get("window").width;
 /** Spotify compact embed height (matches client-ui iframe). */
@@ -136,22 +136,17 @@ export const PodcastView = ({ podcastData, t, isTmpUser }) => {
   const addContentEngagementMutation = useAddContentEngagement();
   const removeContentEngagementMutation = useRemoveContentEngagement();
 
-  useQuery(
-    ["podcast-view-tracking", podcastData.id],
-    async () => {
-      addContentEngagementMutation({
-        contentId: podcastData.id,
-        contentType: "podcast",
-        action: "view",
-      });
-      return true;
-    },
-    {
-      enabled: !!podcastData?.id && !isTmpUser,
-      staleTime: Infinity,
-      cacheTime: Infinity,
-    }
-  );
+  // Send one view per item per CONTENT_VIEW_DEDUPE_MS. Not a useQuery: query
+  // refetches (remounts, refetchInterval) would re-send the view each time.
+  useEffect(() => {
+    if (!podcastData?.id || isTmpUser) return;
+    if (!shouldTrackContentView("podcast", podcastData.id)) return;
+    addContentEngagementMutation({
+      contentId: podcastData.id,
+      contentType: "podcast",
+      action: "view",
+    });
+  }, [podcastData?.id, isTmpUser]);
 
   const onMutate = (data) => {
     const prevData = JSON.parse(JSON.stringify(contentRating));
